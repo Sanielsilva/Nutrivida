@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>NutriPro · Plataforma completa de nutrição</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef5f0 0%, #d4e4db 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1a2e2a;
+      padding: 1.2rem;
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header responsivo */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 0.9rem 1.8rem;
+      border-radius: 48px;
+      box-shadow: 0 10px 25px rgba(0, 20, 10, 0.1);
+      border: 1px solid rgba(80, 130, 100, 0.3);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      background: #2f6b47;
+      width: 48px;
+      height: 48px;
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: white;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .logo-text h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #1e4a34, #2a8057);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo-text p {
+      font-size: 0.75rem;
+      color: #476c5c;
+      font-weight: 500;
+    }
+
+    .date-badge {
+      background: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1d563c;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    /* Grid responsivo */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.6rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* Cards */
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(2px);
+      border-radius: 32px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 20px 32px -12px rgba(0, 30, 15, 0.12);
+      transition: all 0.2s;
+      border: 1px solid rgba(70, 130, 90, 0.2);
+    }
+
+    .card:hover {
+      background: white;
+      transform: translateY(-2px);
+      box-shadow: 0 25px 40px -14px rgba(30, 70, 40, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+      border-bottom: 2px solid #e0f0e5;
+      padding-bottom: 0.6rem;
+    }
+
+    .card-header i {
+      font-size: 1.7rem;
+      color: #2c7a56;
+    }
+
+    .card-header h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1f4437;
+    }
+
+    .tip-highlight {
+      background: linear-gradient(120deg, #effae9, #e4f3ea);
+      padding: 1.2rem;
+      border-radius: 28px;
+      margin: 0.8rem 0 0.5rem;
+      border-left: 6px solid #3aa874;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #1b3b2f;
+      font-size: 1rem;
+    }
+
+    .btn {
+      background: #2f6b47;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #2f6b47;
+      color: #2f6b47;
+    }
+
+    .btn-outline:hover {
+      background: #2f6b47;
+      color: white;
+    }
+
+    .btn:hover {
+      background: #1f543a;
+      transform: scale(0.97);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 1rem;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #2e5945;
+    }
+
+    input, select {
+      padding: 10px 14px;
+      border-radius: 28px;
+      border: 1px solid #c5decb;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .water-progress {
+      background: #dcf0e5;
+      border-radius: 60px;
+      height: 14px;
+      width: 100%;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .water-fill {
+      background: #2a9d8f;
+      width: 0%;
+      height: 100%;
+      border-radius: 60px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-number {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #1d6e48;
+    }
+
+    .small-text {
+      font-size: 0.7rem;
+      color: #547a68;
+    }
+
+    .random-tip-card {
+      background: #f5fcf7;
+      border-radius: 24px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+      border: 1px solid #caebdb;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #4c6a5d;
+      border-top: 1px solid #c5e0d3;
+      padding-top: 1.5rem;
+    }
+
+    /* responsividade extra */
+    @media (max-width: 680px) {
+      body {
+        padding: 0.8rem;
+      }
+      .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+      }
+      .logo-area {
+        justify-content: center;
+      }
+      .date-badge {
+        font-size: 0.75rem;
+      }
+      .card {
+        padding: 1.2rem;
+      }
+      .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+      }
+      .card-header h2 {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .flex-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        justify-content: center;
+      }
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+      <div class="logo-text">
+        <h1>NutriPro</h1>
+        <p>Ciência & Bem-estar · Dados salvos no seu navegador</p>
+      </div>
+    </div>
+    <div class="date-badge">
+      <i class="fas fa-calendar-alt"></i>
+      <span id="currentDateSpan"></span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- CARD 1: DICA DO DIA -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-sun"></i>
+        <h2>Dica Nutricional do Dia</h2>
+      </div>
+      <div id="dailyTipContainer" class="tip-highlight">
+        <i class="fas fa-quote-left" style="margin-right: 8px; opacity: 0.7;"></i>
+        <span id="dailyTipText">Carregando...</span>
+      </div>
+      <div class="small-text" style="margin-top: 8px;">
+        <i class="fas fa-sync-alt"></i> Renova automaticamente a cada novo dia
+      </div>
+      <button id="refreshDailyTipBtn" class="btn btn-outline" style="margin-top: 10px; width: 100%;"><i class="fas fa-redo-alt"></i> Ver dica de hoje</button>
+    </div>
+
+    <!-- CARD 2: CALCULADORA METABÓLICA COM LOCALSTORAGE -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-calculator"></i>
+        <h2>Metabolismo Ativo</h2>
+      </div>
+      <div class="input-group">
+        <label>Gênero</label>
+        <select id="genderSelect">
+          <option value="female">Feminino</option>
+          <option value="male">Masculino</option>
+        </select>
+      </div>
+      <div class="flex-row">
+        <div class="input-group" style="flex:1">
+          <label>Peso (kg)</label>
+          <input type="number" id="weightBmr" step="0.5" value="70">
+        </div>
+        <div class="input-group" style="flex:1">
+          <label>Altura (cm)</label>
+          <input type="number" id="heightBmr" step="1" value="170">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Idade (anos)</label>
+        <input type="number" id="ageBmr" step="1" value="30">
+      </div>
+      <div class="input-group">
+        <label>Nível de atividade</label>
+        <select id="activitySelect">
+          <option value="1.2">Sedentário (pouco ou nenhum exercício)</option>
+          <option value="1.375">Leve (1-3 dias/semana)</option>
+          <option value="1.55">Moderado (3-5 dias/semana)</option>
+          <option value="1.725">Ativo (6-7 dias/semana)</option>
+          <option value="1.9">Muito ativo (atleta)</option>
+        </select>
+      </div>
+      <div style="background: #ecf3ef; border-radius: 24px; padding: 0.8rem; margin: 1rem 0;">
+        <div><strong>🌡️ TMB:</strong> <span id="bmrResult">--</span> kcal/dia</div>
+        <div><strong>⚡ Gasto Diário Total (TDEE):</strong> <span id="tdeeResult">--</span> kcal</div>
+        <div class="small-text">*Fórmula Mifflin-St Jeor</div>
+      </div>
+      <button id="calcMetabolicBtn" class="btn"><i class="fas fa-chart-line"></i> Calcular & Salvar</button>
+    </div>
+
+    <!-- CARD 3: HIDRATAÇÃO INTELIGENTE COM PERSISTÊNCIA -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-tint"></i>
+        <h2>Hidratação Diária</h2>
+      </div>
+      <div class="input-group">
+        <label>Seu peso (kg) para meta hídrica</label>
+        <input type="number" id="waterWeight" step="0.5" value="70">
+        <button id="updateWaterGoalBtn" class="btn btn-outline" style="margin-top: 6px;"><i class="fas fa-droplet"></i> Atualizar meta</button>
+      </div>
+      <div><strong>🎯 Meta recomendada:</strong> <span id="waterGoalDisplay">0</span> ml (<span id="waterGoalLitros">0</span> L)</div>
+      <div class="water-progress">
+        <div class="water-fill" id="waterFillBar"></div>
+      </div>
+      <div class="flex-row" style="justify-content: space-between;">
+        <span><i class="fas fa-glass-water"></i> Consumido: <strong id="currentIntake">0</strong> ml</span>
+        <span>Meta: <strong id="goalValueSpan">0</strong> ml</span>
+      </div>
+      <div class="flex-row" style="margin-top: 12px;">
+        <button id="addWaterBtn" class="btn"><i class="fas fa-plus-circle"></i> +250ml</button>
+        <button id="resetWaterBtn" class="btn btn-outline"><i class="fas fa-undo-alt"></i> Resetar</button>
+      </div>
+      <div class="small-text" style="margin-top: 12px;">💧 35ml/kg/dia recomendado · Seu progresso é salvo automaticamente.</div>
+    </div>
+  </div>
+
+  <!-- SEGUNDA LINHA -->
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-brain"></i>
+        <h2>Inspiração Nutricional</h2>
+      </div>
+      <div class="random-tip-card" id="randomTipBlock">
+        <i class="fas fa-star-of-life" style="color: #3aa874;"></i>
+        <span id="randomTipText">Clique para uma dica profissional</span>
+      </div>
+      <button id="generateRandomTipBtn" class="btn" style="margin-top: 12px; width: 100%;"><i class="fas fa-shuffle"></i> Nova dica premium</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-utensils"></i>
+        <h2>Sugestão do Dia</h2>
+      </div>
+      <div id="mealSuggestion" style="background: #f2f8f4; border-radius: 24px; padding: 1rem; margin-bottom: 1rem;">
+        🥑 Carregando...
+      </div>
+      <button id="nextMealBtn" class="btn btn-outline"><i class="fas fa-exchange-alt"></i> Trocar sugestão</button>
+      <div class="small-text" style="margin-top: 12px;"><i class="fas fa-clock"></i> Combinações ricas em fibras, proteínas e gorduras boas.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-heartbeat"></i>
+        <h2>Checklist Nutri</h2>
+      </div>
+      <ul style="list-style: none; margin: 0.5rem 0 0.8rem;">
+        <li><i class="fas fa-check-circle" style="color:#2c975b;"></i> ✔️ Mastigar devagar (20 min/refeição)</li>
+        <li><i class="fas fa-check-circle" style="color:#2c975b;"></i> ✔️ 2+ litros de água diários</li>
+        <li><i class="fas fa-check-circle" style="color:#2c975b;"></i> ✔️ Proteína em todas as refeições</li>
+        <li><i class="fas fa-check-circle" style="color:#2c975b;"></i> ✔️ Dormir 7-8h regula apetite</li>
+      </ul>
+      <div class="small-text"><i class="fas fa-leaf"></i> Pequenas escolhas transformam sua saúde.</div>
+    </div>
+  </div>
+
+  <footer>
+    <i class="fas fa-save"></i> Todos os dados (peso, água, metabolismo) ficam salvos no seu navegador · NutriPro
+  </footer>
+</div>
+
+<script>
+  // ---------- BANCO DE DICAS PROFISSIONAIS ----------
+  const tipsDatabase = [
+    "🥗 Inclua pelo menos 3 cores diferentes no prato: garante variedade de vitaminas e antioxidantes.",
+    "💪 Distribua a proteína ao longo do dia (20-30g por refeição) para otimizar a síntese muscular.",
+    "🍚 Prefira carboidratos integrais: aveia, quinoa, arroz integral — fibras ajudam no controle glicêmico.",
+    "🐟 Consuma peixes ricos em ômega-3 (salmão, sardinha) 2x por semana para saúde cardiovascular.",
+    "🥑 Adicione gorduras boas: abacate, castanhas, azeite extra virgem reduzem inflamação.",
+    "🧂 Reduza o sódio usando ervas frescas (alecrim, manjericão, cúrcuma) para realçar sabor.",
+    "😴 Sono de qualidade regula leptina e grelina – essencial para controle do apetite.",
+    "🚰 Beba água 30 minutos antes das refeições auxilia saciedade e digestão.",
+    "🍽️ Evite distrações (celular/TV) ao comer: mindful eating reduz compulsão alimentar.",
+    "🥦 Brássicas (brócolis, couve-flor) têm sulforafano, potente antioxidante hepático.",
+    "🍌 Lanches pré-treino: banana + pasta de amendoim fornece energia e potássio.",
+    "🌱 Inclua probióticos: iogurte natural, kefir, kombucha fortalecem imunidade intestinal.",
+    "🧅 Alho e cebola crus têm prebióticos que alimentam bactérias benéficas.",
+    "🍅 Tomate cozido libera mais licopeno (protege próstata e pele).",
+    "🥕 Varie os vegetais folhosos: rúcula, espinafre, agrião – diferentes nutrientes.",
+    "⏱️ Fracionar não é obrigatório, mas comer de 3h-4h evita fome extrema.",
+    "🍫 Chocolate amargo (70%+) rico em flavonoides: 1 quadrado ao dia, benefício vascular.",
+    "🥚 Ovo é fonte de colina e vitamina D: consuma a gema com moderação.",
+    "🍠 Batata-doce tem baixo índice glicêmico e fornece energia gradual.",
+    "🧘‍♀️ Estresse eleva cortisol e favorece acúmulo abdominal: respiração e sono são chave.",
+    "🥣 Café da manhã com proteína e fibras (ovos + fruta + aveia) mantém saciedade.",
+    "🌽 Evite versões 'diet' ou 'light' com adoçantes artificiais; modere no açúcar real.",
+    "🍋 Vitamina C junto com fontes de ferro vegetal (feijão + limão) aumenta absorção.",
+    "🏃‍♀️ Após treino, consuma carboidrato + proteína até 1h para recuperação muscular.",
+    "📝 Planeje suas refeições do fim de semana: evita escolhas impulsivas."
+  ];
+
+  // ----- Utilitários de Data -----
+  function getDayOfYear(date) {
+    const start = new Date(date.getFullYear(), 0, 0);
+    const diff = date - start;
+    const oneDay = 86400000;
+    return Math.floor(diff / oneDay);
+  }
+  function getTodaysTip() {
+    const dayOfYear = getDayOfYear(new Date());
+    return tipsDatabase[dayOfYear % tipsDatabase.length];
+  }
+  function updateDailyTipUI() {
+    document.getElementById('dailyTipText').innerText = getTodaysTip();
+  }
+  function updateDateDisplay() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const formatted = now.toLocaleDateString('pt-BR', options);
+    document.getElementById('currentDateSpan').innerHTML = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+  }
+
+  // ---------- PERSISTÊNCIA (localStorage) ----------
+  const STORAGE_KEYS = {
+    METABOLIC: 'nutriPro_metabolic',
+    WATER: 'nutriPro_water',
+    LAST_MEAL_IDX: 'nutriPro_lastMealIdx'
+  };
+
+  // metabólico: gênero, peso, altura, idade, atividade
+  function saveMetabolicData() {
+    const data = {
+      gender: document.getElementById('genderSelect').value,
+      weight: document.getElementById('weightBmr').value,
+      height: document.getElementById('heightBmr').value,
+      age: document.getElementById('ageBmr').value,
+      activity: document.getElementById('activitySelect').value
+    };
+    localStorage.setItem(STORAGE_KEYS.METABOLIC, JSON.stringify(data));
+  }
+
+  function loadMetabolicData() {
+    const saved = localStorage.getItem(STORAGE_KEYS.METABOLIC);
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        if (data.gender) document.getElementById('genderSelect').value = data.gender;
+        if (data.weight) document.getElementById('weightBmr').value = data.weight;
+        if (data.height) document.getElementById('heightBmr').value = data.height;
+        if (data.age) document.getElementById('ageBmr').value = data.age;
+        if (data.activity) document.getElementById('activitySelect').value = data.activity;
+      } catch(e) { console.warn(e); }
+    }
+  }
+
+  // Água: currentMl, waterWeight, goalMl (mas goal será recalc baseado no peso)
+  let currentWaterMl = 0;
+  let waterGoalMl = 0;
+
+  function saveWaterData() {
+    const waterData = {
+      currentMl: currentWaterMl,
+      weight: document.getElementById('waterWeight').value
+    };
+    localStorage.setItem(STORAGE_KEYS.WATER, JSON.stringify(waterData));
+  }
+
+  function loadWaterData() {
+    const saved = localStorage.getItem(STORAGE_KEYS.WATER);
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        if (typeof data.currentMl === 'number') currentWaterMl = data.currentMl;
+        if (data.weight) document.getElementById('waterWeight').value = data.weight;
+      } catch(e) {}
+    }
+    updateWaterGoalFromWeight(); // recalcula goal com base no peso carregado
+    updateWaterUI();
+  }
+
+  function updateWaterGoalFromWeight() {
+    let weight = parseFloat(document.getElementById('waterWeight').value);
+    if (isNaN(weight) || weight <= 0) weight = 70;
+    const recommended = Math.round(weight * 35);
+    waterGoalMl = Math.max(1200, recommended);
+    document.getElementById('waterGoalDisplay').innerText = waterGoalMl;
+    document.getElementById('goalValueSpan').innerText = waterGoalMl;
+    const litros = (waterGoalMl / 1000).toFixed(1);
+    document.getElementById('waterGoalLitros').innerText = litros;
+    if (currentWaterMl > waterGoalMl) currentWaterMl = waterGoalMl;
+    updateWaterUI();
+    saveWaterData();
+  }
+
+  function updateWaterUI() {
+    document.getElementById('currentIntake').innerText = currentWaterMl;
+    const percent = Math.min(100, (currentWaterMl / waterGoalMl) * 100);
+    document.getElementById('waterFillBar').style.width = `${percent}%`;
+    saveWaterData();
+  }
+
+  function addWater(amount = 250) {
+    currentWaterMl += amount;
+    if (currentWaterMl > waterGoalMl * 1.5) currentWaterMl = waterGoalMl * 1.5;
+    updateWaterUI();
+  }
+  function resetWater() {
+    currentWaterMl = 0;
+    updateWaterUI();
+  }
+
+  // Dica aleatória
+  function getRandomTip() {
+    return tipsDatabase[Math.floor(Math.random() * tipsDatabase.length)];
+  }
+  function updateRandomTip() {
+    document.getElementById('randomTipText').innerHTML = getRandomTip();
+  }
+
+  // SUGESTÃO DE REFEIÇÃO per
